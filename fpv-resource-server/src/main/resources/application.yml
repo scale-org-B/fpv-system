@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres.railway.internal:5432/railway
+    username: postgres
+    password: hiRNqCJxtMbYkiOBZwKpOmHMKVeBgmkA
+    driver-class-name: org.postgresql.Driver
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Внутрішня адреса Railway для спілкування між сервісами
+          issuer-uri: http://auth-server.railway.internal:9000
+          jwk-set-uri: http://auth-server.railway.internal:9000/oauth2/jwks
+
+  logging:
+    level:
+      org:
+        springframework:
+          security: DEBUG
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    table: flyway_schema_history_resource
